@@ -468,7 +468,10 @@ function config_vim()
 		go = 4,
 	}
 
-	vim.cmd.colorscheme "catppuccin"
+	-- allow per directory .nvim.lua execution
+	vim.o.exrc = true
+
+	vim.cmd.colorscheme("catppuccin")
 
 	vim.opt.tabstop = default_tabwidth
 	vim.opt.shiftwidth = default_tabwidth
