@@ -96,36 +96,13 @@ function define_vscode_keymaps()
 end
 
 function setup_plugins()
-	require("nvim-treesitter.configs").setup({
-		-- A list of parser names, or "all" (the five listed parsers should always be installed)
-		ensure_installed = { "c", "lua", "vim", "vimdoc" },
+	require("nvim-treesitter").setup()
 
-		-- Install parsers synchronously (only applied to `ensure_installed`)
-		sync_install = false,
-
-		-- Automatically install missing parsers when entering buffer
-		-- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-		auto_install = true,
-
-		-- List of parsers to ignore installing (or "all")
-		ignore_install = { "javascript" },
-
-		---- If you need to change the installation directory of the parsers (see -> Advanced Setup)
-		-- parser_install_dir = "/some/path/to/store/parsers", -- Remember to run vim.opt.runtimepath:append("/some/path/to/store/parsers")!
-
-		highlight = {
-			enable = true,
-
-			-- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-			-- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-			-- Using this option may slow down your editor, and you may see some duplicate highlights.
-			-- Instead of true it can also be a list of languages
-			additional_vim_regex_highlighting = false,
-		},
-
-		autotag = {
-			enable = true,
-		},
+	require("nvim-treesitter").install({
+		"c",
+		"lua",
+		"vim",
+		"vimdoc",
 	})
 
 	require("no-neck-pain").setup({
@@ -302,16 +279,6 @@ function setup_plugins()
 		-- Pick the first formatter that exists on disk (or in node_modules/.bin if you use that)
 		-- for filetypes where you list multiple options.
 		formatters_by_ft = {
-			javascript = { "biome", "oxfmt", "prettier", stop_after_first = true },
-			javascriptreact = { "biome", "oxfmt", "prettier", stop_after_first = true },
-			typescript = { "biome", "oxfmt", "prettier", stop_after_first = true },
-			typescriptreact = { "biome", "oxfmt", "prettier", stop_after_first = true },
-
-			-- If you want JSON to prefer biome, then prettier fallback:
-			json = { "biome", "prettier", stop_after_first = true },
-
-			css = { "prettier" },
-
 			rust = { "rustfmt" },
 			lua = { "stylua" },
 			c = { "clang_format" },
@@ -531,6 +498,7 @@ function config_vim()
 		end,
 	})
 	augroup("__indentation__", { clear = true })
+
 	autocmd("FileType", {
 		group = "__indentation__",
 		callback = function(opts)
@@ -539,6 +507,19 @@ function config_vim()
 				vim.opt.tabstop = override_tabwidth[filetype]
 				vim.opt.shiftwidth = override_tabwidth[filetype]
 			end
+		end,
+	})
+
+	autocmd("FileType", {
+		group = vim.api.nvim_create_augroup("treesitter", { clear = true }),
+		pattern = {
+			"c",
+			"lua",
+			"vim",
+			"help",
+		},
+		callback = function(args)
+			pcall(vim.treesitter.start, args.buf)
 		end,
 	})
 
@@ -586,7 +567,7 @@ PLUGINS = {
 	{ "voldikss/vim-floaterm" },
 	{
 		"nvim-telescope/telescope.nvim",
-		tag = "0.1.6",
+		tag = "v0.2.1",
 		dependencies = { "nvim-lua/plenary.nvim" },
 	},
 	{ "nvim-telescope/telescope-ui-select.nvim" },
@@ -613,14 +594,6 @@ PLUGINS = {
 	},
 	{ "lewis6991/gitsigns.nvim" },
 	{ "nvim-treesitter/nvim-treesitter" },
-	{
-		"chomosuke/typst-preview.nvim",
-		lazy = false, -- or ft = 'typst'
-		version = "0.2.0",
-		build = function()
-			require("typst-preview").update()
-		end,
-	},
 	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
