@@ -29,8 +29,6 @@ function define_keymaps()
 	-- Global mappings.
 	-- See `:help vim.diagnostic.*` for documentation on any of the below functions
 	vim.keymap.set("n", "<space>e", vim.diagnostic.open_float)
-	vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
-	vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
 	vim.keymap.set("n", "<space>q", vim.diagnostic.setloclist)
 
 	-- Use LspAttach autocommand to only map the following keys
@@ -96,8 +94,6 @@ function define_vscode_keymaps()
 end
 
 function setup_plugins()
-	require("nvim-treesitter").setup()
-
 	require("nvim-treesitter").install({
 		"c",
 		"lua",
@@ -326,67 +322,6 @@ function setup_plugins()
 		},
 	})
 
-	local cmp = require("cmp")
-	cmp.setup({
-		completion = {
-			autocomplete = false,
-		},
-
-		window = {
-			completion = {
-				winhighlight = "Normal:CmpNormal,FloatBorder:CmpNormal,Search:None",
-				side_padding = 0,
-				border = "rounded",
-				scrollbar = "║",
-			},
-		},
-
-		formatting = {
-			fields = { "kind", "abbr", "menu" },
-			format = function(entry, vim_item)
-				local kind = require("lspkind").cmp_format({
-					mode = "symbol_text",
-					maxwidth = 50,
-					symbol_map = {
-						Text = "󰦨",
-						Variable = "󰫧",
-						Keyword = "",
-						Field = "",
-					},
-				})(entry, vim_item)
-				local strings = vim.split(kind.kind, "%s", { trimempty = true })
-				kind.kind = " " .. (strings[1] or "") .. " "
-				kind.menu = "    [" .. (strings[2] or "") .. "]"
-
-				return kind
-			end,
-		},
-
-		snippet = {
-			expand = function(args)
-				require("luasnip").lsp_expand(args.body) -- For `luasnip` users.
-			end,
-		},
-
-		mapping = cmp.mapping.preset.insert({
-			["<C-b>"] = cmp.mapping.scroll_docs(-4),
-			["<C-f>"] = cmp.mapping.scroll_docs(4),
-			["<C-Space>"] = cmp.mapping.complete(),
-			["<C-e>"] = cmp.mapping.abort(),
-			-- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
-			["<CR>"] = cmp.mapping.confirm({ select = true }),
-			["<Up>"] = cmp.mapping.select_prev_item(),
-			["<Down>"] = cmp.mapping.select_next_item(),
-		}),
-
-		sources = cmp.config.sources({
-			{ name = "nvim_lsp" },
-			{ name = "luasnip" },
-			{ name = "buffer" },
-			{ name = "nvim_lsp_signature_help" },
-		}),
-	})
-
 	require("gitsigns").setup({
 		signs = {
 			add = { text = "┃" },
@@ -451,6 +386,7 @@ function config_vim()
 	vim.opt.termguicolors = true
 
 	vim.o.guifont = "CommitMono Nerd Font:h14"
+	vim.o.winborder = "bold"
 
 	vim.g.neovide_floating_shadow = false
 	vim.g.neovide_position_animation_length = 0
@@ -460,6 +396,8 @@ function config_vim()
 	vim.g.neovide_cursor_animate_command_line = false
 	vim.g.neovide_scroll_animation_far_lines = 0
 	vim.g.neovide_scroll_animation_length = 0.00
+
+	vim.diagnostic.config({ jump = { float = true } })
 
 	vim.filetype.add({
 		extension = {
@@ -517,9 +455,10 @@ function config_vim()
 			"lua",
 			"vim",
 			"help",
+			"typescript",
 		},
 		callback = function(args)
-			pcall(vim.treesitter.start, args.buf)
+			vim.treesitter.start() -- highlighting
 		end,
 	})
 
@@ -552,12 +491,72 @@ PLUGINS = {
 	},
 	{ "neovim/nvim-lspconfig" },
 	{ "onsails/lspkind.nvim" },
-	{ "hrsh7th/cmp-nvim-lsp" },
-	{ "hrsh7th/cmp-buffer" },
-	{ "hrsh7th/cmp-path" },
-	{ "hrsh7th/cmp-cmdline" },
-	{ "hrsh7th/nvim-cmp" },
-	{ "hrsh7th/cmp-nvim-lsp-signature-help" },
+	{
+		"saghen/blink.cmp",
+		-- optional: provides snippets for the snippet source
+		dependencies = { "rafamadriz/friendly-snippets" },
+
+		-- use a release tag to download pre-built binaries
+		version = "1.*",
+		-- AND/OR build from source
+		-- build = 'cargo build --release',
+		-- If you use nix, you can build from source with:
+		-- build = 'nix run .#build-plugin',
+
+		---@module 'blink.cmp'
+		---@type blink.cmp.Config
+		opts = {
+			-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
+			-- 'super-tab' for mappings similar to vscode (tab to accept)
+			-- 'enter' for enter to accept
+			-- 'none' for no mappings
+			--
+			-- All presets have the following mappings:
+			-- C-space: Open menu or open docs if already open
+			-- C-n/C-p or Up/Down: Select next/previous item
+			-- C-e: Hide menu
+			-- C-k: Toggle signature help (if signature.enabled = true)
+			--
+			-- See :h blink-cmp-config-keymap for defining your own keymap
+			keymap = {
+				preset = "default",
+
+				["<CR>"] = { "accept", "fallback" },
+			},
+
+			appearance = {
+				-- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
+				-- Adjusts spacing to ensure icons are aligned
+				nerd_font_variant = "mono",
+			},
+
+			-- (Default) Only show the documentation popup when manually triggered
+			completion = { documentation = { auto_show = false } },
+
+			-- Default list of enabled providers defined so that you can extend it
+			-- elsewhere in your config, without redefining it, due to `opts_extend`
+			sources = {
+				default = { "lsp", "path", "snippets", "buffer" },
+			},
+
+			-- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
+			-- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
+			-- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
+			--
+			-- See the fuzzy documentation for more information
+			fuzzy = { implementation = "prefer_rust_with_warning" },
+
+			completion = {
+				list = {
+					selection = {
+						preselect = true,
+						auto_insert = false,
+					},
+				},
+			},
+		},
+		opts_extend = { "sources.default" },
+	},
 	{ "stevearc/conform.nvim" },
 	{
 		"L3MON4D3/LuaSnip",
@@ -571,29 +570,13 @@ PLUGINS = {
 		dependencies = { "nvim-lua/plenary.nvim" },
 	},
 	{ "nvim-telescope/telescope-ui-select.nvim" },
-	{
-		{
-			"kdheepak/lazygit.nvim",
-			cmd = {
-				"LazyGit",
-				"LazyGitConfig",
-				"LazyGitCurrentFile",
-				"LazyGitFilter",
-				"LazyGitFilterCurrentFile",
-			},
-			-- optional for floating window border decoration
-			dependencies = {
-				"nvim-lua/plenary.nvim",
-			},
-			-- setting the keybinding for LazyGit with 'keys' is recommended in
-			-- order to load the plugin when the command is run for the first time
-			keys = {
-				{ "<space>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" },
-			},
-		},
-	},
 	{ "lewis6991/gitsigns.nvim" },
-	{ "nvim-treesitter/nvim-treesitter" },
+	{
+		"nvim-treesitter/nvim-treesitter",
+		dependencies = { "neovim-treesitter/treesitter-parser-registry" },
+		lazy = false,
+		build = ":TSUpdate",
+	},
 	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
