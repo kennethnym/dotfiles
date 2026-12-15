@@ -1,7 +1,6 @@
 -- Pull in the wezterm API
 local wezterm = require("wezterm")
 
--- This will hold the configuration.
 local config = wezterm.config_builder()
 
 function on_dark_mode(overrides)
@@ -47,10 +46,10 @@ end
 function scheme_for_appearance(appearance, overrides)
 	if appearance:find("Dark") then
 		on_dark_mode(overrides)
-		return "catppuccin-mocha"
+		return "rose-pine"
 	else
 		on_light_mode(overrides)
-		return "catppuccin-latte"
+		return "rose-pine-dawn"
 	end
 end
 
@@ -64,7 +63,7 @@ wezterm.on("window-config-reloaded", function(window, pane)
 	end
 end)
 
-config.font = wezterm.font("CommitMono")
+config.font = wezterm.font("monospace")
 config.font_size = 14
 
 config.enable_tab_bar = false
@@ -77,6 +76,14 @@ config.window_padding = {
 	top = 0,
 	bottom = 0,
 }
-config.window_decorations = "RESIZE"
+config.window_decorations = "NONE"
+
+config.keys = {
+	{
+		key = "F",
+		mods = "CTRL|SHIFT",
+		action = wezterm.action.DisableDefaultAssignment,
+	},
+}
 
 return config

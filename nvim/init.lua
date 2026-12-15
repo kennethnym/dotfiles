@@ -373,7 +373,7 @@ function config_vim()
 	-- allow per directory .nvim.lua execution
 	vim.o.exrc = true
 
-	vim.cmd.colorscheme("catppuccin")
+	vim.cmd.colorscheme("rose-pine")
 
 	vim.opt.tabstop = default_tabwidth
 	vim.opt.shiftwidth = default_tabwidth
@@ -474,7 +474,7 @@ function config_vim()
 end
 
 PLUGINS = {
-	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
+	{ "rose-pine/neovim", name = "rose-pine", priority = 1000 },
 	{ "shortcuts/no-neck-pain.nvim" },
 	{ "nvim-tree/nvim-web-devicons" },
 	{ "nvim-tree/nvim-tree.lua" },

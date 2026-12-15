@@ -1,5 +1,9 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
+
+DOTFILES="$HOME/dotfiles"
+BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+backed_up=0
 
 for arg in "$@"; do
   # allows: ./install.sh macos   (sets $macos=1)
@@ -12,50 +16,63 @@ else
   linux=1
 fi
 
-mkdir -p "$HOME/.config"
+link_path() {
+  local src="$1"
+  local dst="$2"
 
-# install neovim config
-if [ ! -d "$HOME/.config/nvim" ]; then
-  ln -s "$HOME/dotfiles/nvim" "$HOME/.config/nvim" || :
-fi
-
-# install zellij config
-if [ ! -d "$HOME/.config/zellij" ]; then
-  ln -s "$HOME/dotfiles/zellij" "$HOME/.config/zellij" || :
-fi
-
-# install starship config
-ln -s "$HOME/dotfiles/starship.toml" "$HOME/.config/starship.toml" || :
-
-if [ ! -n "${linux:-}" ]; then
-  # macos-only configs
-  ln -s "$HOME/dotfiles/aerospace.toml" "$HOME/.aerospace.toml" || :
-
-  if [ ! -d "$HOME/.config/sketchybar" ]; then
-    ln -s "$HOME/dotfiles/sketchybar" "$HOME/.config/sketchybar" || :
+  if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
+    echo "ok:   $dst -> $src"
+    return
   fi
-  if [ ! -d "$HOME/.config/borders" ]; then
-    ln -s "$HOME/dotfiles/borders" "$HOME/.config/borders" || :
+
+  mkdir -p "$(dirname "$dst")"
+
+  if [[ -e "$dst" || -L "$dst" ]]; then
+    mkdir -p "$BACKUP_DIR"
+    mv "$dst" "$BACKUP_DIR/"
+    backed_up=1
+    echo "bak:  $dst -> $BACKUP_DIR/$(basename "$dst")"
   fi
-  if [ ! -d "$HOME/.config/neovide" ]; then
-    ln -s "$HOME/dotfiles/neovide" "$HOME/.config/neovide" || :
-  fi
-  if [ ! -d "$HOME/.config/ghostty" ]; then
-    ln -s "$HOME/dotfiles/ghostty" "$HOME/.config/ghostty" || :
-  fi
+
+  ln -s "$src" "$dst"
+  echo "link: $dst -> $src"
+}
+
+# Shared configs (Linux + macOS)
+link_path "$DOTFILES/nvim"          "$HOME/.config/nvim"
+link_path "$DOTFILES/zellij"        "$HOME/.config/zellij"
+link_path "$DOTFILES/starship.toml" "$HOME/.config/starship.toml"
+link_path "$DOTFILES/ghostty"       "$HOME/.config/ghostty"
+link_path "$DOTFILES/zed"           "$HOME/.config/zed"
+link_path "$DOTFILES/.wezterm.lua"  "$HOME/.wezterm.lua"
+
+if [[ -z "${linux:-}" ]]; then
+  # macOS-only configs
+  link_path "$DOTFILES/aerospace.toml" "$HOME/.aerospace.toml"
+  link_path "$DOTFILES/sketchybar"     "$HOME/.config/sketchybar"
+  link_path "$DOTFILES/borders"        "$HOME/.config/borders"
+  link_path "$DOTFILES/neovide"        "$HOME/.config/neovide"
 else
-  # linux-only configs
-  if [ ! -d "$HOME/.config/sway" ]; then
-    ln -s "$HOME/dotfiles/sway" "$HOME/.config/sway" || :
+  # Linux-only configs (Niri + Noctalia + Vicinae)
+  link_path "$DOTFILES/niri"       "$HOME/.config/niri"
+  link_path "$DOTFILES/noctalia"   "$HOME/.config/noctalia"
+  link_path "$DOTFILES/vicinae"    "$HOME/.config/vicinae"
+  link_path "$DOTFILES/fontconfig"    "$HOME/.config/fontconfig"
+  link_path "$DOTFILES/gtk-3.0"       "$HOME/.config/gtk-3.0"
+  link_path "$DOTFILES/gtk-4.0"       "$HOME/.config/gtk-4.0"
+  link_path "$DOTFILES/environment.d" "$HOME/.config/environment.d"
+
+  if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache -f || :
   fi
-  if [ ! -d "$HOME/.config/waybar" ]; then
-    ln -s "$HOME/dotfiles/waybar" "$HOME/.config/waybar" || :
-  fi
-  if [ ! -d "$HOME/.config/rofi" ]; then
-    ln -s "$HOME/dotfiles/rofi" "$HOME/.config/rofi" || :
-  fi
-  if [ ! -d "$HOME/.config/dunst" ]; then
-    ln -s "$HOME/dotfiles/dunst" "$HOME/.config/dunst" || :
+  if command -v gsettings >/dev/null 2>&1; then
+    gsettings set org.gnome.desktop.interface font-name 'Inter 11' || :
+    gsettings set org.gnome.desktop.interface monospace-font-name 'CommitMono Nerd Font 11' || :
+    gsettings set org.gnome.desktop.interface font-antialiasing 'grayscale' || :
+    gsettings set org.gnome.desktop.interface font-hinting 'none' || :
   fi
 fi
 
+if [[ "$backed_up" -eq 1 ]]; then
+  echo "Previous configs backed up to: $BACKUP_DIR"
+fi

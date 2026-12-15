@@ -1,0 +1,76 @@
+config_version = 20
+
+[bar.default]
+center = [ "workspaces" ]
+compositor_blur = false
+end = [ "tray", "notifications", "clipboard", "volume" ]
+margin_ends = 0
+radius = 0
+shadow = false
+start = [ "date", "clock" ]
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@DP-3" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-3"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[theme]
+builtin = "Tokyo-Night"
+pure_black_dark = true
+source = "wallpaper"
+
+    [theme.templates]
+    builtin_ids = [ "niri" ]
+
+[wallpaper.default]
+path = "/home/kenneth/Pictures/wallpaper/wallhaven-9orey1.png"
+
+[wallpaper.last]
+path = "/home/kenneth/Pictures/wallpaper/wallhaven-9orey1.png"
+
+[wallpaper.monitors.DP-3]
+path = "/home/kenneth/Pictures/wallpaper/wallhaven-9orey1.png"
+
+[widget.clock]
+format = "{:%H:%m}"
+
+[widget.tray]
+drawer = true
+
+[widget.workspaces]
+separator = "·"
+style = "minimal"
