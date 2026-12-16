@@ -11,7 +11,9 @@ function init_lazy_nvim()
 		})
 	end
 	vim.opt.rtp:prepend(lazypath)
-	require("lazy").setup(PLUGINS, {})
+	require("lazy").setup(PLUGINS, {
+		rocks = { enabled = false },
+	})
 end
 
 function define_keymaps()
@@ -373,7 +375,10 @@ function config_vim()
 	-- allow per directory .nvim.lua execution
 	vim.o.exrc = true
 
-	vim.cmd.colorscheme("rose-pine")
+	vim.cmd.colorscheme("oxocarbon")
+	for _, group in ipairs({ "Normal", "NormalNC", "NormalFloat", "SignColumn" }) do
+		vim.api.nvim_set_hl(0, group, { bg = "none" })
+	end
 
 	vim.opt.tabstop = default_tabwidth
 	vim.opt.shiftwidth = default_tabwidth
@@ -474,7 +479,7 @@ function config_vim()
 end
 
 PLUGINS = {
-	{ "rose-pine/neovim", name = "rose-pine", priority = 1000 },
+	{ "nyoom-engineering/oxocarbon.nvim", priority = 1000 },
 	{ "shortcuts/no-neck-pain.nvim" },
 	{ "nvim-tree/nvim-web-devicons" },
 	{ "nvim-tree/nvim-tree.lua" },

@@ -11,6 +11,7 @@
 {
    "$schema": "https://vicinae.com/schemas/config.json",
    "font": {
+      "rendering": "native",
       "normal": {
          "family": "Inter"
       }
@@ -24,5 +25,11 @@
          "name": "elementary-dark",
          "icon_theme": "Adwaita"
       }
+   },
+   "launcher_window": {
+      "compact_mode": {
+         "enabled": true
+      },
+      "material": "none"
    }
 }

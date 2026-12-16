@@ -78,6 +78,10 @@ input {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
+output "DP-3" {
+    scale 2
+}
+
 /-output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
@@ -335,6 +339,12 @@ window-rule {
 window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
+}
+
+// Prevent focus ring from drawing behind transparent WezTerm windows.
+window-rule {
+    match app-id=r#"wezterm"#
+    draw-border-with-background false
 }
 
 binds {
