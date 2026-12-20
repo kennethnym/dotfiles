@@ -39,7 +39,13 @@ link_path() {
 }
 
 # Shared configs (Linux + macOS)
+python3 "$DOTFILES/antigravity/sync.py"
+for theme in "$DOTFILES"/antigravity/themes/*.json; do
+  link_path "$theme" "$HOME/.gemini/antigravity-cli/themes/${theme##*/}"
+done
+
 link_path "$DOTFILES/nvim"          "$HOME/.config/nvim"
+link_path "$DOTFILES/neru"          "$HOME/.config/neru"
 link_path "$DOTFILES/zellij"        "$HOME/.config/zellij"
 link_path "$DOTFILES/starship.toml" "$HOME/.config/starship.toml"
 link_path "$DOTFILES/ghostty"       "$HOME/.config/ghostty"
@@ -49,9 +55,6 @@ link_path "$DOTFILES/.wezterm.lua"  "$HOME/.wezterm.lua"
 if [[ -z "${linux:-}" ]]; then
   # macOS-only configs
   link_path "$DOTFILES/aerospace.toml" "$HOME/.aerospace.toml"
-  link_path "$DOTFILES/sketchybar"     "$HOME/.config/sketchybar"
-  link_path "$DOTFILES/borders"        "$HOME/.config/borders"
-  link_path "$DOTFILES/neovide"        "$HOME/.config/neovide"
 else
   # Linux-only configs (Niri + Noctalia + Vicinae)
   link_path "$DOTFILES/niri"       "$HOME/.config/niri"

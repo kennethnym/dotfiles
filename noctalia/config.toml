@@ -49,9 +49,10 @@ widget_order = [ "lockscreen-login-box@DP-3" ]
         show_weather = true
 
 [theme]
-builtin = "Tokyo-Night"
-pure_black_dark = true
-source = "wallpaper"
+source = "custom"
+custom_palette = "Nightfox"
+mode = "auto"
+pure_black_dark = false
 
     [theme.templates]
     builtin_ids = [ "niri" ]
@@ -66,7 +67,7 @@ path = "/home/kenneth/Pictures/wallpaper/wallhaven-9orey1.png"
 path = "/home/kenneth/Pictures/wallpaper/wallhaven-9orey1.png"
 
 [widget.clock]
-format = "{:%H:%m}"
+format = "{:%H:%M}"
 
 [widget.tray]
 drawer = true

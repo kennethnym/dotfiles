@@ -298,21 +298,11 @@ web_client {
 // 
 // osc8_hyperlinks true
  
-// Choose the theme that is specified in the themes section.
-// Default: default
-// 
-theme "ansi"
- 
-// Theme to use when the host terminal reports a dark color palette.
-// Requires `theme_light` to also be set; otherwise `theme` is used.
-// 
-// theme_dark "catppuccin-mocha"
- 
-// Theme to use when the host terminal reports a light color palette.
-// Requires `theme_dark` to also be set; otherwise `theme` is used.
-// 
-// theme_light "catppuccin-latte"
- 
+// Follow the host terminal. A fixed theme disables automatic switching.
+theme_dark "nightfox"
+theme_light "dayfox"
+bars_hidden_on_start "status-bar"
+
 // Choose the base input mode of zellij.
 // Default: normal
 // 

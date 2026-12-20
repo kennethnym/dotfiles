@@ -9,10 +9,9 @@ $character"""
 
 # Starship modules
 [character]
-# Note the use of Catppuccin color 'peach'
 success_symbol = "[（✿ ◕ ᴗ◕\\)つ━━✫・*。](dimmed)"
 error_symbol = "[ Ψ\\(`_´ # \\)↝ ](red)"
-vimcmd_symbol = "[󰄛 ❮](subtext1)" # For use with zsh-vi-mode
+vimcmd_symbol = "[󰄛 ❮](bright-black)" # For use with zsh-vi-mode
 
 [directory]
 format = '[$path]($style)'

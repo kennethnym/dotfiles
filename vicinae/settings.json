@@ -18,11 +18,11 @@
    },
    "theme": {
       "light": {
-         "name": "elementary-dark",
+         "name": "dayfox",
          "icon_theme": "Adwaita"
       },
       "dark": {
-         "name": "elementary-dark",
+         "name": "nightfox",
          "icon_theme": "Adwaita"
       }
    },

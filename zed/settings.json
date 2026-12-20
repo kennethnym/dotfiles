@@ -42,8 +42,8 @@
   "buffer_font_size": 15,
   "theme": {
     "mode": "system",
-    "light": "Catppuccin Latte",
-    "dark": "Ayu Dark"
+    "light": "Dayfox - opaque",
+    "dark": "Nightfox - opaque"
   },
   "tabs": {
     "file_icons": true

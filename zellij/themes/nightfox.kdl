@@ -1,0 +1,161 @@
+// Dayfox with green active tabs and cream ribbons on a warm neutral bar.
+themes {
+  dayfox {
+    text_unselected {
+      base "#643f61"
+      background "#d3c7bb"
+      emphasis_0 "#794648"
+      emphasis_1 "#005d64"
+      emphasis_2 "#2f5e3e"
+      emphasis_3 "#692bc7"
+    }
+    text_selected {
+      base "#593456"
+      background "#bba9a7"
+      emphasis_0 "#643336"
+      emphasis_1 "#00494f"
+      emphasis_2 "#1b4a2b"
+      emphasis_3 "#5603af"
+    }
+    ribbon_selected {
+      base "#f6f2ee"
+      background "#396847"
+      emphasis_0 "#f6f2ee"
+      emphasis_1 "#f6f2ee"
+      emphasis_2 "#f6f2ee"
+      emphasis_3 "#f6f2ee"
+    }
+    ribbon_unselected {
+      base "#3d2b5a"
+      background "#f2e9e1"
+      emphasis_0 "#2848a9"
+      emphasis_1 "#643f61"
+      emphasis_2 "#396847"
+      emphasis_3 "#6e33ce"
+    }
+    ribbon_hover {
+      base "#3d2b5a"
+      background "#e7d2be"
+      emphasis_0 "#2848a9"
+      emphasis_1 "#643f61"
+      emphasis_2 "#396847"
+      emphasis_3 "#6e33ce"
+    }
+    table_title {
+      base "#2f5e3e"
+      background "#f2e9e1"
+      emphasis_0 "#794648"
+      emphasis_1 "#005d64"
+      emphasis_2 "#2f5e3e"
+      emphasis_3 "#692bc7"
+    }
+    table_cell_selected {
+      base "#593456"
+      background "#bba9a7"
+      emphasis_0 "#643336"
+      emphasis_1 "#00494f"
+      emphasis_2 "#1b4a2b"
+      emphasis_3 "#5603af"
+    }
+    table_cell_unselected {
+      base "#643f61"
+      background "#f2e9e1"
+      emphasis_0 "#794648"
+      emphasis_1 "#005d64"
+      emphasis_2 "#2f5e3e"
+      emphasis_3 "#692bc7"
+    }
+    list_selected {
+      base "#593456"
+      background "#bba9a7"
+      emphasis_0 "#643336"
+      emphasis_1 "#00494f"
+      emphasis_2 "#1b4a2b"
+      emphasis_3 "#5603af"
+    }
+    list_unselected {
+      base "#643f61"
+      background "#f2e9e1"
+      emphasis_0 "#794648"
+      emphasis_1 "#005d64"
+      emphasis_2 "#2f5e3e"
+      emphasis_3 "#692bc7"
+    }
+    frame_selected {
+      base "#366544"
+      background 0
+      emphasis_0 "#955f61"
+      emphasis_1 "#287980"
+      emphasis_2 "#6e33ce"
+      emphasis_3 "#6e33ce"
+    }
+    frame_highlight {
+      base "#955f61"
+      background 0
+      emphasis_0 "#6e33ce"
+      emphasis_1 "#955f61"
+      emphasis_2 "#955f61"
+      emphasis_3 "#955f61"
+    }
+    exit_code_success {
+      base "#396847"
+      background 0
+      emphasis_0 "#287980"
+      emphasis_1 "#f2e9e1"
+      emphasis_2 "#6e33ce"
+      emphasis_3 "#2848a9"
+    }
+    exit_code_error {
+      base "#a5222f"
+      background 0
+      emphasis_0 "#ac5402"
+      emphasis_1 "#955f61"
+      emphasis_2 "#6e33ce"
+      emphasis_3 "#287980"
+    }
+    multiplayer_user_colors {
+      player_1 "#6e33ce"
+      player_2 "#3153b5"
+      player_3 "#955f61"
+      player_4 "#ac5402"
+      player_5 "#287980"
+      player_6 "#396847"
+      player_7 "#aa2833"
+      player_8 "#4863b6"
+      player_9 "#864d9f"
+      player_10 "#736c00"
+    }
+    // terminal_colors: https://github.com/EdenEast/nightfox.nvim/blob/main/extra/dayfox/alacritty.toml
+    terminal_colors {
+      black "#352c24"
+      red "#a5222f"
+      green "#396847"
+      yellow "#ac5402"
+      blue "#2848a9"
+      magenta "#6e33ce"
+      cyan "#287980"
+      white "#f2e9e1"
+      bright_black "#534c45"
+      bright_red "#b3434e"
+      bright_green "#577f63"
+      bright_yellow "#b86e28"
+      bright_blue "#4863b6"
+      bright_magenta "#8452d5"
+      bright_cyan "#488d93"
+      bright_white "#f4ece6"
+    }
+  }
+  nightfox {
+    bg "#2b3b51"
+    fg "#cdcecf"
+    red "#c94f6d"
+    green "#81b29a"
+    blue "#719cd6"
+    yellow "#dbc074"
+    magenta "#9d79d6"
+    orange "#f4a261"
+    cyan "#63cdcf"
+    black "#29394f"
+    white "#aeafb0"
+  }
+}

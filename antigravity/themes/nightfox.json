@@ -1,0 +1,20 @@
+{
+  "name": "Nightfox",
+  "base": "dark",
+  "chromaStyle": "github-dark",
+  "colors": {
+    "bg": "#192330",
+    "fg": "#cdcecf",
+    "accent": "#719cd6",
+    "border": "#96a7bd",
+    "userFg": "#86abdc",
+    "agentFg": "#81b29a",
+    "toolFg": "#baa1e2",
+    "errorFg": "#d16983",
+    "warningFg": "#dbc074",
+    "linkFg": "#86abdc",
+    "mutedFg": "#aeafb0",
+    "dimFg": "#96a7bd",
+    "lineNumFg": "#96a7bd"
+  }
+}

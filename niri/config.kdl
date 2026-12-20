@@ -82,6 +82,8 @@ output "DP-3" {
     scale 2
 }
 
+workspace "music"
+
 /-output "eDP-1" {
     // Uncomment this line to disable this output.
     // off
@@ -174,13 +176,13 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#7fc8ff"
+        active-color "#719cd6"
 
         // Color of the ring on inactive monitors.
         //
         // The focus ring only draws around the active window, so the only place
         // where you can see its inactive-color is on other monitors.
-        inactive-color "#505050"
+        inactive-color "#192330"
 
         // You can also use gradients. They take precedence over solid colors.
         // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
@@ -205,11 +207,11 @@ layout {
         off
 
         width 2
-        active-color "#ffc87f"
-        inactive-color "#505050"
+        active-color "#719cd6"
+        inactive-color "#192330"
 
         // Color of the border around windows that request your attention.
-        urgent-color "#9b0000"
+        urgent-color "#c94f6d"
 
         // Gradients can use a few different interpolation color spaces.
         // For example, this is a pastel rainbow gradient via in="oklch longer hue".
@@ -347,6 +349,13 @@ window-rule {
     draw-border-with-background false
 }
 
+// Open music apps on the "music" workspace automatically.
+window-rule {
+    match app-id=r#"^dev\.diegovsky\.Riff$"#
+    match app-id=r#"(?i)spotify"#
+    open-on-workspace "music"
+}
+
 binds {
     // Keys consist of modifiers separated by + signs, followed by an XKB key name
     // in the end. To find an XKB name for a particular key, you may use a program
@@ -366,6 +375,8 @@ binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: wezterm" { spawn "wezterm"; }
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Super+Space repeat=false hotkey-overlay-title="Toggle Vicinae" { spawn "vicinae" "toggle"; }
+    Mod+Space repeat=false hotkey-overlay-title="Neru Bisect" { spawn "neru" "bisect"; }
+    Mod+Shift+Space repeat=false hotkey-overlay-title="Neru Recursive Grid" { spawn "neru" "recursive_grid" "--action" "left_click"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
@@ -534,6 +545,8 @@ binds {
     Mod+Shift+7 { move-column-to-workspace 7; }
     Mod+Shift+8 { move-column-to-workspace 8; }
     Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+M { focus-workspace "music"; }
+    Mod+Shift+M { move-column-to-workspace "music"; }
 
     // Alternatively, there are commands to move just a single window:
     // Mod+Ctrl+1 { move-window-to-workspace 1; }
@@ -567,7 +580,7 @@ binds {
     // maximize-window-to-edges doesn't: the window expands to the edges of the screen.
     // This bind corresponds to normal window maximizing,
     // e.g. by double-clicking on the titlebar.
-    Mod+M { maximize-window-to-edges; }
+    // Mod+M { maximize-window-to-edges; }
 
     // Expand the focused column to space not taken up by other fully visible columns.
     // Makes the column "fill the rest of the space".

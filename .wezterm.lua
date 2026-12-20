@@ -3,126 +3,38 @@ local wezterm = require("wezterm")
 
 local config = wezterm.config_builder()
 
-function on_dark_mode(overrides)
-	overrides.colors = {
-		tab_bar = {
-			background = "#161616",
-			active_tab = {
-				bg_color = "#ff7eb6",
-				fg_color = "#161616",
-			},
-			inactive_tab = {
-				bg_color = "#262626",
-				fg_color = "#dde1e6",
-			},
-			new_tab = {
-				bg_color = "#262626",
-				fg_color = "#dde1e6",
-			},
-		},
-	}
+local function scheme_for_appearance(appearance)
+	return appearance:find("Dark") and "nightfox" or "dayfox"
 end
 
-function on_light_mode(overrides)
-	overrides.colors = {
-		tab_bar = {
-			background = "#ffffff",
-			active_tab = {
-				bg_color = "#ee5396",
-				fg_color = "#ffffff",
-			},
-			inactive_tab = {
-				bg_color = "#f2f4f8",
-				fg_color = "#37474f",
-			},
-			new_tab = {
-				bg_color = "#f2f4f8",
-				fg_color = "#37474f",
-			},
-		},
-	}
-end
+config.color_scheme = wezterm.gui and scheme_for_appearance(wezterm.gui.get_appearance()) or "nightfox"
 
-function scheme_for_appearance(appearance, overrides)
-	if appearance:find("Dark") then
-		on_dark_mode(overrides)
-		return "oxocarbon-dark"
-	else
-		on_light_mode(overrides)
-		return "oxocarbon-light"
-	end
-end
-
-wezterm.on("window-config-reloaded", function(window, pane)
+wezterm.on("window-config-reloaded", function(window)
 	local overrides = window:get_config_overrides() or {}
-	local appearance = window:get_appearance()
-	local scheme = scheme_for_appearance(appearance, overrides)
+	local scheme = scheme_for_appearance(window:get_appearance())
 	if overrides.color_scheme ~= scheme then
 		overrides.color_scheme = scheme
 		window:set_config_overrides(overrides)
 	end
 end)
 
-config.color_schemes = {
-	["oxocarbon-dark"] = {
-		foreground = "#dde1e6",
-		background = "#161616",
-		cursor_bg = "#dde1e6",
-		cursor_fg = "#161616",
-		cursor_border = "#dde1e6",
-		selection_fg = "#f2f4f8",
-		selection_bg = "#393939",
-		ansi = {
-			"#262626",
-			"#ee5396",
-			"#42be65",
-			"#ffe97b",
-			"#33b1ff",
-			"#ff7eb6",
-			"#3ddbd9",
-			"#dde1e6",
-		},
-		brights = {
-			"#525252",
-			"#ee5396",
-			"#42be65",
-			"#ffe97b",
-			"#78a9ff",
-			"#be95ff",
-			"#82cfff",
-			"#ffffff",
-		},
-	},
-	["oxocarbon-light"] = {
-		foreground = "#37474f",
-		background = "#ffffff",
-		cursor_bg = "#37474f",
-		cursor_fg = "#ffffff",
-		cursor_border = "#37474f",
-		selection_fg = "#161616",
-		selection_bg = "#dde1e6",
-		ansi = {
-			"#37474f",
-			"#ee5396",
-			"#42be65",
-			"#ffab91",
-			"#0f62fe",
-			"#673ab7",
-			"#08bdba",
-			"#f2f4f8",
-		},
-		brights = {
-			"#525252",
-			"#ff7eb6",
-			"#42be65",
-			"#ff6f00",
-			"#78a9ff",
-			"#be95ff",
-			"#3ddbd9",
-			"#ffffff",
-		},
-	},
-}
+-- Some WezTerm builds don't answer Zellij's terminal appearance query.
+-- Zellij titles start with "<session> | ". Only target the local foreground client.
+local last_session, last_scheme
+wezterm.on("update-status", function(window, pane)
+	local session = pane:get_title():match("^([^|]+) | ")
+	local scheme = scheme_for_appearance(window:get_appearance())
+	if not session or not (pane:get_foreground_process_name() or ""):match("/zellij$") then
+		last_session = nil
+		return
+	end
+	if session == last_session and scheme == last_scheme then
+		return
+	end
+	local action = scheme == "dayfox" and "set-light-theme" or "set-dark-theme"
+	wezterm.background_child_process({ "zellij", "--session", session, "action", action })
+	last_session, last_scheme = session, scheme
+end)
 
 config.font = wezterm.font("monospace")
 config.font_size = 12
@@ -140,13 +52,39 @@ config.window_padding = {
 	bottom = 16,
 }
 config.window_decorations = "NONE"
-config.window_background_opacity = 0.90
+config.window_background_opacity = os.getenv("NIRI_SOCKET") and 1.0 or 0.90
+config.enable_kitty_keyboard = true
 
 config.keys = {
 	{
 		key = "F",
 		mods = "CTRL|SHIFT",
 		action = wezterm.action.DisableDefaultAssignment,
+	},
+}
+
+config.mouse_bindings = {
+	{
+		event = { Up = { streak = 1, button = "Left" } },
+		mods = "CTRL",
+		action = wezterm.action.OpenLinkAtMouseCursor,
+	},
+	{
+		event = { Up = { streak = 1, button = "Left" } },
+		mods = "CTRL",
+		mouse_reporting = true,
+		action = wezterm.action.OpenLinkAtMouseCursor,
+	},
+	{
+		event = { Down = { streak = 1, button = "Left" } },
+		mods = "CTRL",
+		action = wezterm.action.Nop,
+	},
+	{
+		event = { Down = { streak = 1, button = "Left" } },
+		mods = "CTRL",
+		mouse_reporting = true,
+		action = wezterm.action.Nop,
 	},
 }
 

@@ -107,7 +107,7 @@ function setup_plugins()
 		width = 120,
 		fallbackOnBufferDelete = true,
 		autocmds = {
-			enableOnVimEnter = true,
+			enableOnVimEnter = "safe", -- Defer splits until Lazy has closed its popup.
 			reloadOnColorSchemeChange = true,
 		},
 	})
@@ -120,6 +120,7 @@ function setup_plugins()
 		filters = { dotfiles = false, custom = { "^.git$" } },
 		view = {
 			relativenumber = true,
+			signcolumn = "no",
 			float = {
 				enable = true,
 				open_win_config = function()
@@ -375,10 +376,27 @@ function config_vim()
 	-- allow per directory .nvim.lua execution
 	vim.o.exrc = true
 
-	vim.cmd.colorscheme("oxocarbon")
-	for _, group in ipairs({ "Normal", "NormalNC", "NormalFloat", "SignColumn" }) do
-		vim.api.nvim_set_hl(0, group, { bg = "none" })
+	local function sync_theme()
+		local light = vim.o.background == "light"
+		if vim.fn.has("mac") == 1 then
+			light = vim.fn.system({ "defaults", "read", "-g", "AppleInterfaceStyle" }):match("Dark") == nil
+		elseif vim.fn.executable("gsettings") == 1 then
+			local mode = vim.fn.system({ "gsettings", "get", "org.gnome.desktop.interface", "color-scheme" })
+			if vim.v.shell_error == 0 then
+				light = not mode:match("prefer%-dark")
+			end
+		end
+
+		local scheme = light and "dayfox" or "nightfox"
+		if vim.g.colors_name ~= scheme then
+			vim.cmd.colorscheme(scheme)
+			for _, group in ipairs({ "Normal", "NormalNC", "NormalFloat", "SignColumn" }) do
+				vim.api.nvim_set_hl(0, group, { bg = "none" })
+			end
+		end
 	end
+	sync_theme()
+	vim.api.nvim_create_autocmd("FocusGained", { callback = sync_theme })
 
 	vim.opt.tabstop = default_tabwidth
 	vim.opt.shiftwidth = default_tabwidth
@@ -479,7 +497,7 @@ function config_vim()
 end
 
 PLUGINS = {
-	{ "nyoom-engineering/oxocarbon.nvim", priority = 1000 },
+	{ "EdenEast/nightfox.nvim", priority = 1000 },
 	{ "shortcuts/no-neck-pain.nvim" },
 	{ "nvim-tree/nvim-web-devicons" },
 	{ "nvim-tree/nvim-tree.lua" },

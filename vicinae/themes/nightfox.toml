@@ -1,0 +1,27 @@
+[meta]
+name = "Nightfox"
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+accent = "#719cd6"
+accent_foreground = "#192330"
+background = "#192330"
+foreground = "#cdcecf"
+secondary_background = "#212e3f"
+border = "#39506d"
+
+[colors.accents]
+blue = "#719cd6"
+green = "#81b29a"
+magenta = "#d67ad2"
+orange = "#f4a261"
+red = "#c94f6d"
+yellow = "#dbc074"
+cyan = "#63cdcf"
+purple = "#9d79d6"
+
+[colors.text]
+muted = "#aeafb0"
+placeholder = "#71839b"
+selection = { background = "#2b3b51", foreground = "#cdcecf" }

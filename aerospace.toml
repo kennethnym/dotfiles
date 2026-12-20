@@ -6,20 +6,6 @@
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
 after-login-command = []
 
-# You can use it to add commands that run after AeroSpace startup.
-# 'after-startup-command' is run after 'after-login-command'
-# Available commands : https://nikitabobko.github.io/AeroSpace/commands
-after-startup-command = [
-	# Run Sketchybar together with AeroSpace
-	# sketchbar has a built-in detection of already running process,
-	# so it won't be run twice on AeroSpace restart
-	'exec-and-forget sketchybar'
-]
-
-on-focus-changed = [
-   'exec-and-forget sketchybar --trigger aerospace_on_focus_changed'
-]
-
 # Start AeroSpace at login
 start-at-login = false
 

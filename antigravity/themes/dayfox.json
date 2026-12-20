@@ -1,0 +1,20 @@
+{
+  "name": "Dayfox",
+  "base": "light",
+  "chromaStyle": "github",
+  "colors": {
+    "bg": "#f6f2ee",
+    "fg": "#3d2b5a",
+    "accent": "#2848a9",
+    "border": "#795e70",
+    "userFg": "#2848a9",
+    "agentFg": "#396847",
+    "toolFg": "#6e33ce",
+    "errorFg": "#a5222f",
+    "warningFg": "#ac5402",
+    "linkFg": "#2848a9",
+    "mutedFg": "#643f61",
+    "dimFg": "#824d5b",
+    "lineNumFg": "#824d5b"
+  }
+}

@@ -1,0 +1,27 @@
+[meta]
+name = "Dayfox"
+variant = "light"
+inherits = "vicinae-light"
+
+[colors.core]
+accent = "#2848a9"
+accent_foreground = "#f6f2ee"
+background = "#f6f2ee"
+foreground = "#3d2b5a"
+secondary_background = "#f2e9e1"
+border = "#d3c7bb"
+
+[colors.accents]
+blue = "#2848a9"
+green = "#396847"
+magenta = "#a440b5"
+orange = "#955f61"
+red = "#a5222f"
+yellow = "#ac5402"
+cyan = "#287980"
+purple = "#6e33ce"
+
+[colors.text]
+muted = "#643f61"
+placeholder = "#824d5b"
+selection = { background = "#e7d2be", foreground = "#3d2b5a" }
