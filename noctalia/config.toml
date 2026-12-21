@@ -1,13 +1,19 @@
 config_version = 20
 
 [bar.default]
+background_opacity = 0.0
 center = [ "workspaces" ]
+color = "#1b1b1d"
 compositor_blur = false
 end = [ "tray", "notifications", "clipboard", "volume" ]
+icon_color = "#1b1b1d"
 margin_ends = 0
 radius = 0
 shadow = false
 start = [ "date", "clock" ]
+
+[location]
+auto_locate = true
 
 [lockscreen_widgets]
 enabled = false
@@ -73,5 +79,9 @@ format = "{:%H:%M}"
 drawer = true
 
 [widget.workspaces]
+empty_color = "#c5c6cd"
+focused_color = "#242f41"
+occupied_color = "#5b5e67"
 separator = "·"
 style = "minimal"
+urgent_color = "#ba1a1a"

@@ -16,7 +16,35 @@
     "outline_variant": "#d3c7bb",
     "shadow": "#352c24",
     "hover": "#e7d2be",
-    "on_hover": "#3d2b5a"
+    "on_hover": "#3d2b5a",
+    "terminal": {
+      "foreground": "#3d2b5a",
+      "background": "#f6f2ee",
+      "selection_fg": "#3d2b5a",
+      "selection_bg": "#e7d2be",
+      "cursor": "#3d2b5a",
+      "cursor_text": "#f6f2ee",
+      "normal": {
+        "black": "#352c24",
+        "red": "#a5222f",
+        "green": "#396847",
+        "yellow": "#ac5402",
+        "blue": "#2848a9",
+        "magenta": "#6e33ce",
+        "cyan": "#287980",
+        "white": "#f2e9e1"
+      },
+      "bright": {
+        "black": "#534c45",
+        "red": "#b3434e",
+        "green": "#577f63",
+        "yellow": "#b86e28",
+        "blue": "#4863b6",
+        "magenta": "#8452d5",
+        "cyan": "#488d93",
+        "white": "#f4ece6"
+      }
+    }
   },
   "dark": {
     "primary": "#719cd6",
@@ -34,6 +62,34 @@
     "outline_variant": "#39506d",
     "shadow": "#131a24",
     "hover": "#2b3b51",
-    "on_hover": "#cdcecf"
+    "on_hover": "#cdcecf",
+    "terminal": {
+      "foreground": "#cdcecf",
+      "background": "#192330",
+      "selection_fg": "#cdcecf",
+      "selection_bg": "#2b3b51",
+      "cursor": "#cdcecf",
+      "cursor_text": "#192330",
+      "normal": {
+        "black": "#393b44",
+        "red": "#c94f6d",
+        "green": "#81b29a",
+        "yellow": "#dbc074",
+        "blue": "#719cd6",
+        "magenta": "#9d79d6",
+        "cyan": "#63cdcf",
+        "white": "#dfdfe0"
+      },
+      "bright": {
+        "black": "#575860",
+        "red": "#d16983",
+        "green": "#8ebaa4",
+        "yellow": "#e0c989",
+        "blue": "#86abdc",
+        "magenta": "#baa1e2",
+        "cyan": "#7ad5d6",
+        "white": "#e4e4e5"
+      }
+    }
   }
 }
